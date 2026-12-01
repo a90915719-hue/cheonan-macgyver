@@ -2678,6 +2678,17 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
           🚀 맥가이버 마스터 & 총괄팀에 즉시 전송하기
         </button>
       </form>
+
+      <div id="inqDone" hidden style="text-align:center; padding:16px 4px 4px;">
+        <div style="font-size:2rem; line-height:1;">✅</div>
+        <h4 style="margin:10px 0 6px; font-size:1.1rem;">상담 신청이 접수되었습니다</h4>
+        <p style="font-size:0.92rem; line-height:1.75; color:#cbd5e1; margin:0 0 14px;">
+          <b id="inqDoneName">고객</b>님의 연락처 <b id="inqDonePhone">-</b> 로<br>
+          확인 후 순서대로 연락드립니다. 급하시면 아래 버튼으로 바로 연결하세요.
+        </p>
+        <a href="tel:010-8438-7266" style="display:inline-block; margin:4px; padding:11px 18px; border-radius:10px; background:#0ea5e9; color:#04121f; font-weight:900; text-decoration:none;">📞 마스터 직통 전화</a>
+        <a href="tel:010-9091-5719" style="display:inline-block; margin:4px; padding:11px 18px; border-radius:10px; background:#22c55e; color:#04121f; font-weight:900; text-decoration:none;">💻 웹사이트 담당 전화</a>
+      </div>
     </div>
 
     <!-- 웹사이트 제작 & 관리 공식 홍보 배너 -->
@@ -3149,39 +3160,80 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
       container.addEventListener('touchmove', (e) => { if (isDown) moveSlider(e); });
     }
 
-    // 2. 간편 상담 접수 핸들러 (PC/모바일 대응)
+        // 2. 간편 상담 접수 핸들러 — 사장님 지메일로 온라인 접수(FormSubmit) + 실패 시 문자/전화 안내
     function handleInquiry(e) {
       e.preventDefault();
       const cat = document.getElementById('inqCategory').value;
-      const name = document.getElementById('inqName').value;
-      const phone = document.getElementById('inqPhone').value;
-      const detail = document.getElementById('inqDetail').value;
+      const name = (document.getElementById('inqName').value || '').trim();
+      const phone = (document.getElementById('inqPhone').value || '').trim();
+      const detail = (document.getElementById('inqDetail').value || '').trim();
+      if (!name || !phone) { alert('성함과 연락처를 적어 주세요.'); return; }
 
-      const msg = `[천안 맥가이버 마스터 상담 신청]
-- 고객명: ${name}
-- 연락처: ${phone}
-- 분야: ${cat}
-- 문의내용: ${detail}`;
-      
+      const msg = '[천안 맥가이버 마스터 상담 신청]' + String.fromCharCode(10)
+        + '- 고객명: ' + name + String.fromCharCode(10)
+        + '- 연락처: ' + phone + String.fromCharCode(10)
+        + '- 분야: ' + cat + String.fromCharCode(10)
+        + '- 문의내용: ' + detail;
       const targetPhone = (cat.indexOf('웹사이트') !== -1) ? '010-9091-5719' : '010-8438-7266';
       const targetName = (cat.indexOf('웹사이트') !== -1) ? '양철배 총괄대표 (010-9091-5719)' : '맥가이버 마스터 (010-8438-7266)';
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).catch(() => {});
-      }
+      // 온라인 접수가 막혔을 때만 쓰는 예전 방식(문자/전화)
+      const fallback = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(() => {});
+        const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        if (isMobile) {
+          window.location.href = 'sms:' + targetPhone + '?body=' + encodeURIComponent(msg);
+          alert('\u2705 상담 신청 내용이 준비되었습니다!\n문자 전송 창이 열리면 [전송]을 누르시면 ' + targetName + '에게 즉시 접수됩니다.');
+        } else {
+          openSmartCall(targetPhone, '\uD83D\uDCAC 간편 견적 & 상담 접수 (' + targetName + ')', '작성하신 문의 내용이 복사되었습니다. 바로 전화 주시면 즉시 상담 가능합니다.');
+        }
+      };
 
-      const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      if (isMobile) {
-        const smsUrl = `sms:${targetPhone}?body=${encodeURIComponent(msg)}`;
-        window.location.href = smsUrl;
-        alert(`✅ 상담 신청 내용이 준비되었습니다!
-문자 전송 창이 열리면 [전송]을 누르시면 ${targetName}에게 즉시 접수됩니다.`);
-      } else {
-        openSmartCall(targetPhone, `💬 간편 견적 & 상담 접수 (${targetName})`, '작성하신 문의 내용이 복사되었습니다. 바로 전화 주시면 즉시 상담 가능합니다.');
-      }
+      const form = document.getElementById('inquiryForm');
+      const btn = form ? form.querySelector('button[type="submit"]') : null;
+      const btnHtml = btn ? btn.innerHTML : '';
+      const reset = function () { if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } };
+      if (btn) { btn.disabled = true; btn.innerHTML = '\u23F3 접수 중\u2026'; }
+
+      const done = function () {
+        const box = document.getElementById('inqDone');
+        if (box && form) {
+          const nEl = document.getElementById('inqDoneName');
+          const pEl = document.getElementById('inqDonePhone');
+          if (nEl) nEl.innerText = name;
+          if (pEl) pEl.innerText = phone;
+          form.hidden = true;
+          box.hidden = false;
+          box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        } else {
+          alert('\u2705 상담 신청이 접수되었습니다. 확인 후 연락드립니다.');
+        }
+      };
+
+      fetch('https://formsubmit.co/ajax/' + 'a90915719' + '@' + 'gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: '[천안 맥가이버] 상담 신청 \u00B7 ' + name,
+          _template: 'table',
+          _captcha: 'false',
+          '상담 분야': cat,
+          '고객 성함': name,
+          '연락처': phone,
+          '문의 내용': detail || '(적지 않음)',
+          '접수 위치': 'cheonan-macgyver \u00B7 간편 상담 폼'
+        })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        reset();
+        if (d && (d.success === true || d.success === 'true')) done();
+        else fallback();
+      }).catch(function () {
+        reset();
+        fallback();
+      });
     }
 
-    // 6. 스마트 직통 전화 상담 핸들러 (PC / 모바일 100% 완벽 대응)
+// 6. 스마트 직통 전화 상담 핸들러 (PC / 모바일 100% 완벽 대응)
     let currentModalPhone = '010-8438-7266';
 
     function openSmartCall(phone, title, desc) {
