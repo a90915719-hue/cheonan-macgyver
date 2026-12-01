@@ -1202,6 +1202,69 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
     .wf-mg-title { font-size: 1.32rem; }
   }
 
+/* ============================================================
+   ⚡ 첫 화면 개편 · 모바일 헤더/하단바 정리 — 2026-12-01
+   들어오자마자 "무엇을 · 어디서 · 어떻게 연락"이 3초 안에 보이게
+   ============================================================ */
+.qh { padding: 18px 14px 24px; background: radial-gradient(circle at 50% 0%, rgba(0,210,255,0.16) 0%, transparent 68%); border-bottom: 1px solid var(--border-color); }
+.qh-inner { max-width: 760px; margin: 0 auto; }
+.qh-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,210,255,0.14); border: 1px solid rgba(0,210,255,0.45); color: #7dd3fc; font-size: 0.78rem; font-weight: 900; padding: 5px 12px; border-radius: 50px; margin-bottom: 10px; }
+.qh-title { font-size: 1.72rem; line-height: 1.28; font-weight: 900; color: #fff; letter-spacing: -0.6px; word-break: keep-all; margin-bottom: 10px; }
+.qh-title span { color: #ffd200; }
+.qh-sub { font-size: 0.94rem; color: #cbd5e1; line-height: 1.55; word-break: keep-all; margin-bottom: 12px; }
+.qh-sub b { color: #fff; }
+.qh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.qh-chips span { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; font-size: 0.79rem; font-weight: 800; padding: 6px 11px; border-radius: 50px; }
+.qh-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+.qh-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 62px; border-radius: 16px; text-decoration: none; font-weight: 900; font-size: 1.02rem; letter-spacing: -0.4px; }
+.qh-btn small { font-size: 0.74rem; font-weight: 800; opacity: 0.85; letter-spacing: 0; }
+.qh-call { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); color: #0b1120; box-shadow: 0 6px 20px rgba(255,183,3,0.42); }
+.qh-sms { background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); color: #fff; border: 1.5px solid #38bdf8; box-shadow: 0 6px 20px rgba(2,132,199,0.42); }
+.qh-btn:active { transform: scale(0.98); }
+.qh-form { background: rgba(15,23,42,0.96); border: 2px solid #fbbf24; border-radius: 18px; padding: 15px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); scroll-margin-top: 90px; }
+.qh-form-title { font-size: 1.02rem; font-weight: 900; color: #fde047; margin-bottom: 10px; }
+.qh-form-title em { font-style: normal; font-size: 0.78rem; font-weight: 800; color: #93c5fd; }
+.qh-form select, .qh-form input { width: 100%; background: #0b1120; border: 1.5px solid #334155; color: #fff; border-radius: 12px; padding: 13px 12px; font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+.qh-form select:focus, .qh-form input:focus { outline: none; border-color: #38bdf8; }
+.qh-submit { width: 100%; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; border: none; border-radius: 14px; padding: 16px 12px; font-size: 1.06rem; font-weight: 900; cursor: pointer; box-shadow: 0 6px 18px rgba(220,38,38,0.45); min-height: 58px; }
+.qh-submit:disabled { opacity: 0.7; }
+.qh-note { font-size: 0.76rem; color: #94a3b8; font-weight: 700; text-align: center; margin-top: 8px; line-height: 1.4; }
+.qh-done { display: none; text-align: center; padding: 6px 4px; }
+.qh-done.show { display: block; }
+.qh-done b { display: block; color: #86efac; font-size: 1.05rem; margin-bottom: 6px; }
+.qh-done p { font-size: 0.86rem; color: #cbd5e1; margin-bottom: 12px; }
+.qh-done a { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 20px; border-radius: 14px; background: linear-gradient(135deg, #f7971e, #ffd200); color: #0b1120; font-weight: 900; text-decoration: none; }
+.qh-trust { margin-top: 12px; font-size: 0.77rem; color: #94a3b8; font-weight: 700; text-align: center; line-height: 1.5; word-break: keep-all; }
+#ask-section { scroll-margin-top: 80px; }
+
+/* 모바일 하단 고정 상담 바 — 기존 마크업에 스타일이 없어 페이지 맨 끝 글자로만 보이던 문제 수정 */
+.mobile-bottom-appbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9995; display: flex; align-items: stretch; gap: 6px; padding: 7px 9px calc(7px + env(safe-area-inset-bottom)); background: rgba(9,14,26,0.97); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.14); box-shadow: 0 -6px 20px rgba(0,0,0,0.5); }
+.mobile-bottom-appbar .appbar-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; border-radius: 13px; text-decoration: none; color: #cbd5e1; font-size: 0.72rem; font-weight: 900; letter-spacing: -0.3px; }
+.mobile-bottom-appbar .appbar-btn .icon { font-size: 1.2rem; line-height: 1; }
+.mobile-bottom-appbar .appbar-btn-call { flex: 1.5; background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); color: #0b1120; box-shadow: 0 4px 14px rgba(255,183,3,0.45); }
+.mobile-bottom-appbar .appbar-btn-call .icon { font-size: 1.35rem; }
+
+@media (max-width: 820px) {
+  header { padding: 8px 12px; gap: 8px; }
+  .macgyver-symbol { width: 36px; height: 36px; }
+  .logo-area { gap: 8px; min-width: 0; }
+  .logo-brand-eng { display: none; }
+  .logo-sub { display: none; }
+  .logo-title { font-size: 1.02rem; white-space: nowrap; }
+  .logo-corp-badge { display: none !important; }
+  header > button { display: none !important; }
+  .header-quick-call { padding: 10px 14px; font-size: 0.85rem; white-space: nowrap; }
+  .top-bar { font-size: 0.76rem; padding: 8px 12px; line-height: 1.4; }
+  .qh-title { font-size: 1.44rem; }
+  .qh-sub { font-size: 0.9rem; }
+  .qh-btns { grid-template-columns: 1fr; }
+  .qh-btn { min-height: 60px; }
+  body { padding-bottom: 92px; }
+}
+@media (min-width: 821px) {
+  .mobile-bottom-appbar { display: none; }
+}
+
   </style>
 </head>
 <body>
@@ -1252,7 +1315,53 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
     </a>
   </header>
 
-  <section class="hero" id="top" style="padding-top:16px;">
+  <!-- 🎯 첫 화면: 무엇을 · 어디서 · 어떻게 연락 (3초 안에 보이게) -->
+  <section class="qh" id="top">
+    <div class="qh-inner">
+      <div class="qh-eyebrow">📍 천안 · 아산 출장 집수리 &amp; 에폭시 시공</div>
+      <h1 class="qh-title">사진 한 장 보내면<br><span>5분 안에 견적</span> 안내해 드립니다</h1>
+      <p class="qh-sub">
+        싱크대 상판 코팅 · 욕실 줄눈·방수 · 에폭시 바닥 · 수전·문고리 같은 소소한 집수리까지
+        <b>천안·아산 전 지역</b> 출장 상담합니다. (충북은 일정 상담 후 안내)
+      </p>
+      <div class="qh-chips">
+        <span>🍳 싱크대 코팅</span><span>🚿 욕실 줄눈·방수</span><span>🪵 에폭시 바닥</span><span>🔧 소소한 집수리</span>
+      </div>
+
+      <div class="qh-btns">
+        <a href="tel:010-8438-7266" class="qh-btn qh-call" onclick="openSmartCall('010-8438-7266','📞 맥가이버 마스터 직통 상담','바로 연결해 드립니다. 통화가 어려우시면 문자로 사진만 보내주셔도 됩니다.'); return false;">
+          📞 전화 상담<small>010-8438-7266 · 맥가이버 마스터</small>
+        </a>
+        <a href="sms:010-8438-7266?body=%5B%EC%B2%9C%EC%95%88%20%EB%A7%A5%EA%B0%80%EC%9D%B4%EB%B2%84%20%EC%82%AC%EC%A7%84%20%EA%B2%AC%EC%A0%81%5D%20%EA%B3%A0%EC%9E%A5%20%EB%82%9C%20%EA%B3%B3%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4.%20%EB%8F%99%EB%84%A4%3A%20" class="qh-btn qh-sms">
+          💬 사진 문자 보내기<small>고장 난 곳 사진 1장이면 충분</small>
+        </a>
+      </div>
+
+      <form id="quickForm" class="qh-form" onsubmit="return handleQuickInquiry(event)">
+        <div class="qh-form-title">📝 10초 무료 견적 신청 <em>· 연락처만 남겨주세요</em></div>
+        <select id="qCategory" aria-label="상담 분야">
+            <option value="싱크대 상판 코팅 / 복원">싱크대 상판 코팅 / 복원</option>
+            <option value="욕실·베란다 줄눈·방수">욕실·베란다 줄눈·방수</option>
+            <option value="에폭시 바닥(상가·공장)">에폭시 바닥(상가·공장)</option>
+            <option value="수전·문고리 등 소소한 집수리">수전·문고리 등 소소한 집수리</option>
+            <option value="기타 (직접 적어 주세요)">기타 (직접 적어 주세요)</option>
+        </select>
+        <input id="qPhone" type="tel" inputmode="tel" placeholder="연락처 (예: 010-0000-0000)" aria-label="연락처" required>
+        <input id="qDetail" type="text" placeholder="한 줄 설명 (선택) · 예) 24평 아파트 싱크대 상판 코팅" aria-label="문의 내용">
+        <button type="submit" id="qSubmitBtn" class="qh-submit">10초 만에 무료 견적 신청하기 ➔</button>
+        <div class="qh-note">✅ 남겨주신 번호로는 견적 안내만 드립니다. 광고 문자 돌리지 않습니다.</div>
+      </form>
+      <div class="qh-done" id="qhDone">
+        <b>✅ 견적 신청이 접수되었습니다</b>
+        <p>확인한 뒤 순서대로 연락드립니다.<br>급하시면 아래 번호로 바로 전화 주세요.</p>
+        <a href="tel:010-8438-7266">📞 010-8438-7266 바로 전화</a>
+      </div>
+
+      <div class="qh-trust">🧾 사업자등록증 공개(에스디 이엔씨) · 20년 시공 경력 · 시공 후 1년 품질보증<br>출장·실측 조건은 상담 후 안내해 드립니다</div>
+    </div>
+  </section>
+
+  <section class="hero" style="padding-top:16px;">
 
   <!-- ======================================================
        🎬 천안 맥가이버 마스터 · AI 영상 안내 비서 (메인 최상단)
@@ -1265,9 +1374,9 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
             <span class="ai-mg-dot"></span>
             <span id="aiMgPillText">AI 안내 비서 대기 중</span>
           </span>
-          <h2 class="ai-mg-heading"><span>천안 맥가이버 AI 안내 비서</span> · 영상 브리핑</h2>
+          <h2 class="ai-mg-heading"><span>천안 맥가이버 AI 안내 비서</span> · 30초 음성 안내</h2>
         </div>
-        <span class="ai-mg-cost-tag">🔊 터치하면 상냥한 음성 안내 시작</span>
+        <span class="ai-mg-cost-tag">🔊 들으시려면 터치 · 급하시면 위 전화·견적 버튼</span>
       </div>
 
       <div class="ai-mg-grid">
@@ -1765,9 +1874,10 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
   <section class="section" id="master-gallery-section" style="padding-top: 10px; padding-bottom: 20px;">
     <div class="master-gallery-box">
       <span class="mg-tag">👑 CHEONAN MASTER CRAFTSMANSHIP</span>
-      <h2 class="mg-title">천안 맥가이버 마스터 명품 시공 실물 갤러리 8선</h2>
+      <h2 class="mg-title">이런 시공 스타일, 가능합니다 (예시 8선)</h2>
       <p class="mg-desc">
-        말보다 결과물로 증명합니다! 천안·아산 전 지역 상가·카페·공장·가정에서 직접 완성한 눈부신 실물 시공 포트폴리오를 감상하세요.
+        천안·아산 상가·카페·공장·가정에서 이런 시공이 가능합니다.<br>
+        ※ 아래 사진은 시공 스타일을 보여드리는 <b>예시 이미지</b>이며, 실제 현장 사진과 견적은 상담 시 보내드립니다.
       </p>
 
       <div class="mg-grid-8">
@@ -1885,7 +1995,7 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
     <div class="section-header">
       <span class="section-badge">REAL WORK & PROCESS SHOWCASE</span>
       <h2 class="section-title">눈으로 직접 보는 맥가이버 마스터 4대 실전 공정</h2>
-      <p class="section-desc">완성된 고화질 실물 사진을 먼저 보시고, 그 밑에 실제 제작·시공 영상을 생생하게 확인하세요!</p>
+      <p class="section-desc">공정이 어떻게 진행되는지 먼저 보시고, 아래 참고 영상으로 분위기를 확인하세요.<br>※ 영상은 외부 유튜브 채널의 참고 영상이며, 실제 시공 사진은 상담 시 보내드립니다.</p>
     </div>
 
     <div class="showcase-4-grid">
@@ -1900,7 +2010,7 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
 
         <!-- 📸 실물 완성 이미지 먼저 -->
         <div class="sc-photo-wrap" style="background-image: url('https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1000&q=80');">
-          <div class="sc-photo-label">📸 완성 실물 사진: 2,000방 수제 연마 & 천연 세라믹 피니시</div>
+          <div class="sc-photo-label">🖼️ 스타일 예시: 2,000방 수제 연마 & 천연 세라믹 피니시</div>
         </div>
 
         <!-- 🎥 그 밑에 실제 제작 영상 바로 배치 -->
@@ -1937,7 +2047,7 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
 
         <!-- 📸 실물 완성 이미지 먼저 -->
         <div class="sc-photo-wrap" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80');">
-          <div class="sc-photo-label">📸 완성 실물 사진: 매장이 2배 넓어 보이는 반사광 & 스크래치 방패</div>
+          <div class="sc-photo-label">🖼️ 스타일 예시: 매장이 2배 넓어 보이는 반사광 & 스크래치 방패</div>
         </div>
 
         <!-- 🎥 그 밑에 실제 타설 시공 영상 바로 배치 -->
@@ -1974,7 +2084,7 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
 
         <!-- 📸 실물 완성 이미지 먼저 -->
         <div class="sc-photo-wrap" style="background-image: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=80');">
-          <div class="sc-photo-label">📸 완성 실물 사진: 락스 청소 해방! 행주로 쓱 닦이는 거울 주방</div>
+          <div class="sc-photo-label">🖼️ 스타일 예시: 락스 청소 해방! 행주로 쓱 닦이는 거울 주방</div>
         </div>
 
         <!-- 🎥 그 밑에 실제 복원 시공 영상 바로 배치 -->
@@ -2011,7 +2121,7 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
 
         <!-- 📸 실물 완성 이미지 먼저 -->
         <div class="sc-photo-wrap" style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80');">
-          <div class="sc-photo-label">📸 완성 실물 사진: 먼지 없는 청결 바닥 & 삼성/현대 협력사 규격</div>
+          <div class="sc-photo-label">🖼️ 스타일 예시: 먼지 없는 청결 바닥 & 삼성/현대 협력사 규격</div>
         </div>
 
         <!-- 🎥 그 밑에 실제 공장 바닥 시공 영상 바로 배치 -->
@@ -3114,23 +3224,23 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
     </div>
   </footer>
 
-  <!-- 모바일 하단 플로팅 네비게이션 앱 바 -->
+  <!-- 모바일 하단 고정 상담 바 (전화·견적·문자가 항상 손 닿는 곳에) -->
   <div class="mobile-bottom-appbar">
-    <a href="#" class="appbar-btn active">
-      <span class="icon">🏠</span>
-      <span>홈</span>
-    </a>
-    <a href="#ask-section" class="appbar-btn">
-      <span class="icon">📸</span>
-      <span>사진견적</span>
+    <a href="#quickForm" class="appbar-btn">
+      <span class="icon">📝</span>
+      <span>10초 견적</span>
     </a>
     <a href="tel:010-8438-7266" class="appbar-btn appbar-btn-call">
-      <span class="icon">🛠️</span>
-      <span>마스터 통화</span>
+      <span class="icon">📞</span>
+      <span>전화 상담</span>
     </a>
-    <a href="tel:010-9091-5719" class="appbar-btn">
-      <span class="icon">💻</span>
-      <span>웹제작·총괄</span>
+    <a href="sms:010-8438-7266?body=%5B%EC%B2%9C%EC%95%88%20%EB%A7%A5%EA%B0%80%EC%9D%B4%EB%B2%84%20%EC%82%AC%EC%A7%84%20%EA%B2%AC%EC%A0%81%5D%20%EA%B3%A0%EC%9E%A5%20%EB%82%9C%20%EA%B3%B3%20%EC%82%AC%EC%A7%84%20%EC%B2%A8%EB%B6%80%ED%95%A9%EB%8B%88%EB%8B%A4." class="appbar-btn">
+      <span class="icon">💬</span>
+      <span>문자 문의</span>
+    </a>
+    <a href="#enc-integrated-section" onclick="return scrollToEnc(event);" class="appbar-btn">
+      <span class="icon">🏢</span>
+      <span>종합건축</span>
     </a>
   </div>
 
@@ -3158,6 +3268,64 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
       container.addEventListener('touchstart', () => isDown = true);
       window.addEventListener('touchend', () => isDown = false);
       container.addEventListener('touchmove', (e) => { if (isDown) moveSlider(e); });
+    }
+
+
+    // 1-1. 첫 화면 [10초 무료 견적] 폼 — 사장님 지메일 자동 접수(FormSubmit), 실패 시 문자로 폴백
+    function handleQuickInquiry(e) {
+      if (e) e.preventDefault();
+      const catEl = document.getElementById('qCategory');
+      const phoneEl = document.getElementById('qPhone');
+      const detailEl = document.getElementById('qDetail');
+      const btn = document.getElementById('qSubmitBtn');
+      const cat = catEl ? catEl.value : '';
+      const phone = (phoneEl && phoneEl.value || '').trim();
+      const detail = (detailEl && detailEl.value || '').trim();
+
+      if (phone.replace(/[^0-9]/g, '').length < 9) {
+        alert('연락처를 정확히 적어 주세요.\n예: 010-0000-0000');
+        if (phoneEl) phoneEl.focus();
+        return false;
+      }
+
+      const btnHtml = btn ? btn.innerHTML : '';
+      const reset = function () { if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } };
+      if (btn) { btn.disabled = true; btn.innerHTML = '\u23F3 접수 중\u2026'; }
+
+      const done = function () {
+        const f = document.getElementById('quickForm');
+        const box = document.getElementById('qhDone');
+        if (f && box) { f.style.display = 'none'; box.classList.add('show'); box.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        else { alert('\u2705 견적 신청이 접수되었습니다. 확인 후 연락드립니다.'); }
+      };
+
+      const fallback = function () {
+        const msg = '[천안 맥가이버 사진 견적] ' + cat + ' / 연락처 ' + phone + (detail ? ' / ' + detail : '');
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {});
+        window.location.href = 'sms:010-8438-7266?body=' + encodeURIComponent(msg);
+      };
+
+      fetch('https://formsubmit.co/ajax/' + 'a90915719' + '@' + 'gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: '[천안 맥가이버] 10초 견적 \u00B7 ' + phone,
+          _template: 'table',
+          _captcha: 'false',
+          '상담 분야': cat,
+          '연락처': phone,
+          '문의 내용': detail || '(적지 않음)',
+          '접수 위치': 'cheonan-macgyver \u00B7 첫 화면 10초 견적'
+        })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        reset();
+        if (d && (d.success === true || d.success === 'true')) done();
+        else fallback();
+      }).catch(function () {
+        reset();
+        fallback();
+      });
+      return false;
     }
 
         // 2. 간편 상담 접수 핸들러 — 사장님 지메일로 온라인 접수(FormSubmit) + 실패 시 문자/전화 안내
@@ -3465,7 +3633,7 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
 
 
   <!-- 📲 [원클릭 스마트폰 앱 설치 플로팅 바] -->
-  <div id="pwaInstallBanner" style="position:fixed; bottom:74px; left:50%; transform:translateX(-50%); width:92%; max-width:480px; background:linear-gradient(135deg, #0b1120 0%, #1e293b 100%); border:2.5px solid #fbbf24; border-radius:20px; padding:13px 16px; box-shadow:0 10px 30px rgba(0,0,0,0.6), 0 0 25px rgba(251,191,36,0.5); z-index:99990; display:flex; align-items:center; justify-content:space-between; gap:12px; animation:bounceBanner 2s infinite;">
+  <div id="pwaInstallBanner" style="position:fixed; bottom:78px; left:50%; transform:translateX(-50%); width:92%; max-width:480px; background:linear-gradient(135deg, #0b1120 0%, #1e293b 100%); border:2.5px solid #fbbf24; border-radius:20px; padding:13px 16px; box-shadow:0 10px 30px rgba(0,0,0,0.6), 0 0 25px rgba(251,191,36,0.5); z-index:99990; display:none; align-items:center; justify-content:space-between; gap:12px; animation:bounceBanner 2s infinite;">
     <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
       <div style="font-size:30px; flex-shrink:0;">📲</div>
       <div style="min-width:0;">
@@ -3567,11 +3735,25 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
         if (banner) banner.style.display = 'none';
       });
     }
+    // 설치 배너는 첫 화면을 가리지 않도록, 손님이 견적·시공 내용을 한 번 본 뒤(스크롤 35% 이상)나
+    // 25초가 지난 뒤에만 조심스럽게 띄운다. 닫으면 다시 띄우지 않는다.
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      const banner = document.getElementById('pwaInstallBanner');
-      if (banner) banner.style.display = 'flex';
+      if (localStorage.getItem('hideMacgyverBanner') === 'true') return;
+      let shown = false;
+      const showBanner = () => {
+        if (shown) return;
+        const b = document.getElementById('pwaInstallBanner');
+        if (!b || b.dataset.closed === '1' || localStorage.getItem('hideMacgyverBanner') === 'true') return;
+        shown = true;
+        b.style.display = 'flex';
+      };
+      setTimeout(showBanner, 25000);
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && (window.scrollY / h) > 0.35) showBanner();
+      }, { passive: true });
     });
 
     function triggerPwaInstall() {
@@ -3590,8 +3772,8 @@ window.BIZ_LICENSE_DATA = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4g
 
     function closePwaBanner() {
       const banner = document.getElementById('pwaInstallBanner');
-      if (banner) banner.style.display = 'none';
-      sessionStorage.setItem('hideMacgyverBanner', 'true');
+      if (banner) { banner.style.display = 'none'; banner.dataset.closed = '1'; }
+      localStorage.setItem('hideMacgyverBanner', 'true');
     }
 
     function openInstallGuide() {
